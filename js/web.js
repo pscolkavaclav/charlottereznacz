@@ -1,7 +1,4 @@
 (function () {
-  /* Sem doplňte adresu služby pro formuláře (např. Formspree). Dokud je prázdná, formulář nic neodesílá. */
-  var FORM_URL = '';
-
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
@@ -34,7 +31,7 @@
     var skupina = function (s) { return r.filter(function (z) { return z.skupina === s; }); };
     var p = skupina('plakat').map(function (z, i) {
       var a = odkaz(z.url, 'plakat' + (i ? '' : ' hlavni') + (z.foto ? ' foto' : '')), img = el('img'), t = el('span', 't');
-      img.loading = 'lazy'; img.alt = z.alt || ''; img.src = z.obrazek;
+      img.width = z.sirka; img.height = z.vyska; img.loading = 'lazy'; img.alt = z.alt || ''; img.src = z.obrazek;
       t.append(el('b', '', z.nazev), el('small', '', z.role)); a.append(img, t);
       return a;
     });
@@ -156,15 +153,5 @@
     if (cil) cil.scrollIntoView({ behavior: 'instant' });
   });
 
-  /* formulář */
-  var form = $('#form'), stav = $('#form-stav');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!FORM_URL) { stav.textContent = 'Formulář zatím není zapojený a zpráva se neodeslala. Napište prosím na Instagram @charlotterezna.'; return; }
-    stav.textContent = 'Odesílám…';
-    fetch(FORM_URL, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw 0; form.reset(); stav.textContent = 'Děkuji, zpráva je odeslaná.'; })
-      .catch(function () { stav.textContent = 'Zprávu se nepodařilo odeslat. Zkuste to prosím znovu.'; });
-  });
   $('#rok').textContent = new Date().getFullYear();
 })();

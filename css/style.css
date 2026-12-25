@@ -168,7 +168,7 @@ h1{font:400 clamp(46px,5.600vw,78px)/1.02 var(--sc);letter-spacing:.01em}
 .insta{background:linear-gradient(160deg,var(--ruz2),var(--ruz) 55%,#e4b4b2);text-align:center}
 .insta .akce{justify-content:center;margin-top:18px}
 .mrizka{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:start;margin-top:52px}
-.mrizka img{width:100%;aspect-ratio:3/4;object-fit:cover;border:6px solid #fffaf8;box-shadow:0 12px 28px #5a2a3030}
+.mrizka img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:6px solid #fffaf8;box-shadow:0 12px 28px #5a2a3030}
 .mrizka>img{margin-top:34px}.mrizka>.vetsi{margin-top:8px;aspect-ratio:3/4.700}
 .stos figure{background:#fffaf8;padding:0 0 8px;transform:rotate(-4deg);margin:-34px -4px 0 4px;position:relative;box-shadow:0 12px 28px #5a2a3030}
 .stos>img{aspect-ratio:1}.stos figure img{box-shadow:none;aspect-ratio:1.050;object-position:50% 12%}
@@ -193,18 +193,10 @@ figcaption{font:400 28px/1 var(--p);color:var(--vino)}
 
 /* kontakt */
 .kontakt{background:radial-gradient(ellipse at 85% 100%,#f8dcd4,transparent 55%),linear-gradient(120deg,var(--ruz2),var(--ruz))}
-.kontakt .dva{align-items:start}
-.kontakt h2{font-size:clamp(28px,3vw,38px)}
-.karta{background:#fdf5f2;border-radius:10px;padding:30px}
-.udaje{margin:28px 0}
-.udaje p{padding:8px 0}.udaje p>span:first-child{display:inline-block;width:88px;color:#6b4a4e;font-size:15px}
-.kontakt .podpis{transform:rotate(-4deg);padding-left:16px}
-.pul{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:block;font:400 16px/1.4 var(--h);margin-bottom:18px}
-input,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #a9787a;border-radius:6px;background:#fff;font:400 16px/1.5 var(--t);color:var(--text)}
-textarea{resize:vertical}
-#form-stav{margin-top:14px;font-size:15px}
-#form-stav:empty{display:none}
+.kontakt{text-align:center}
+.kontakt h2{font-size:clamp(28px,3vw,38px);margin-bottom:20px}
+.kontakt .akce{justify-content:center;margin:24px 0 36px}
+.kontakt .podpis{transform:rotate(-4deg)}
 
 footer{background:#74484e;color:#fdf0ed;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
@@ -260,7 +252,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
  .kruhy{gap:18px 8px}
 }
 @media(max-width:480px){
- .clanky,.pul{grid-template-columns:1fr;gap:12px}.pul{gap:0}
+ .clanky{grid-template-columns:1fr;gap:12px}
  .sloupce{columns:1}.karta{padding:22px 18px}
  .dvojice b{font-size:19px}
 }
