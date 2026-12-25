@@ -1,0 +1,17 @@
+[
+  {"skupina": "plakat", "nazev": "Sestra\nv akci", "role": "Deloris Van Cartier", "url": "https://www.djkt.eu/repertoar/sestra-v-akci-2026", "obrazek": "assets/plakaty/sestra.svg", "alt": "", "foto": false, "smazano": null},
+  {"skupina": "plakat", "nazev": "Rebecca", "role": "Já", "url": "https://www.djkt.eu/repertoar/rebecca-2025", "obrazek": "assets/plakaty/rebecca.svg", "alt": "", "foto": false, "smazano": null},
+  {"skupina": "plakat", "nazev": "Six", "role": "Jana Seymourová", "url": "https://www.djkt.eu/repertoar/six-2025", "obrazek": "assets/plakaty/six.svg", "alt": "", "foto": false, "smazano": null},
+  {"skupina": "plakat", "nazev": "My Fair\nLady", "role": "Eliza Doolittleová", "url": "https://www.djkt.eu/repertoar/my-fair-lady-2021", "obrazek": "assets/img/bila-roba.webp", "alt": "Charlotte jako Eliza v bílé plesové róbě", "foto": true, "smazano": null},
+  {"skupina": "plakat", "nazev": "Dracula", "role": "Lorraine", "url": "https://www.djkt.eu/repertoar/dracula-2024", "obrazek": "assets/plakaty/dracula.svg", "alt": "", "foto": false, "smazano": null},
+  {"skupina": "plakat", "nazev": "Jesus Christ Superstar", "role": "Maří Magdaléna", "url": "https://www.djkt.eu/repertoar/jesus-christ-superstar-2023", "obrazek": "assets/plakaty/superstar.svg", "alt": "", "foto": false, "smazano": null},
+  {"skupina": "hraje", "nazev": "West Side Story", "role": "Anita", "misto": "Ústí nad Labem", "smazano": null},
+  {"skupina": "drive", "nazev": "Company", "role": "Amy", "rok": "2024", "smazano": null},
+  {"skupina": "drive", "nazev": "Sunset Boulevard", "role": "Betty Schaefer", "rok": "2021", "smazano": null},
+  {"skupina": "drive", "nazev": "American Idiot", "role": "Heather", "rok": "2020", "smazano": null},
+  {"skupina": "drive", "nazev": "Dobře placená procházka", "role": "Vanilka", "rok": "2019", "smazano": null},
+  {"skupina": "drive", "nazev": "Sweeney Todd", "role": "Johanna", "rok": "2018", "smazano": null},
+  {"skupina": "drive", "nazev": "Šumař na střeše", "role": "Chava", "rok": "2018", "smazano": null},
+  {"skupina": "drive", "nazev": "Duch", "role": "Clara", "rok": "2018", "smazano": null},
+  {"skupina": "drive", "nazev": "Chyť mě, jestli na to máš", "role": "Brenda Strong", "rok": "2017", "smazano": null}
+]
