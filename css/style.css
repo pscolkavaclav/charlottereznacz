@@ -31,7 +31,6 @@ h3{font:400 21px/1.3 var(--h)}
 .vic{text-align:center;margin-top:32px}
 .podpis{font:400 clamp(38px,4.2vw,56px)/1.15 var(--p);color:var(--vino)}
 .podpis svg{width:.7em;height:.65em;vertical-align:-.05em;transform:rotate(8deg)}
-.doplnit{display:inline-block;border:1px dashed currentColor;border-radius:6px;padding:4px 12px;font-size:15px;font-style:italic;opacity:.85}
 .soc{display:flex;gap:6px;align-items:center}
 .soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
 .soc svg{width:21px;height:21px}
@@ -106,6 +105,7 @@ h1{font:400 clamp(46px,5.600vw,78px)/1.02 var(--sc);letter-spacing:.01em}
 .terminy .btn::after{content:"→"}
 .terminy .btn:hover{background:var(--ter-hl1);transform:scale(1.04)}
 .terminy .btn[hidden]{display:none}
+.termin form{display:grid;margin:0}
 .termin .btn{justify-self:stretch;min-height:44px;padding-inline:10px;gap:6px}
 .termin-hlavni{position:relative;background:linear-gradient(100deg,var(--ter-hl1),var(--ter-hl2));color:#fff;padding-block:20px;margin-bottom:16px}
 .termin-hlavni .t-nazev,.termin-hlavni small.jiste{color:#fff}
@@ -162,7 +162,6 @@ h1{font:400 clamp(46px,5.600vw,78px)/1.02 var(--sc);letter-spacing:.01em}
 .videa small{display:block;font:400 14px/1.4 var(--t)}
 .skladby a:hover{color:var(--zlato)}.videa a:hover{color:var(--vino)}
 .skladby{margin-bottom:28px}
-.videa .doplnit{margin-top:22px}
 
 /* instagram */
 .insta{background:linear-gradient(160deg,var(--ruz2),var(--ruz) 55%,#e4b4b2);text-align:center}
@@ -219,7 +218,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
  .clanky{grid-template-columns:1fr 1fr}
  .termin{grid-template-columns:146px 1fr 134px;gap:4px 16px}
  .t-datum{grid-row:span 3}.t-nazev,.t-role,.t-misto{grid-column:2}
- .termin .btn,.t-stav{grid-column:3;grid-row:1/span 3}
+ .termin>.btn,.termin form,.t-stav{grid-column:3;grid-row:1/span 3}
  .termin small,.t-role small,.t-misto small{display:inline;margin-left:8px}
 }
 @media(max-width:700px){
@@ -243,7 +242,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
  .t-datum b{font-size:17px;line-height:26px}.t-nazev{font-size:20px;line-height:26px}
  .t-misto{grid-column:1/span 2;grid-row:3;margin-top:8px;font-size:15px}
  .t-role small{margin-left:0;white-space:nowrap}.t-misto small{display:block;margin-left:0}
- .termin .btn,.t-stav{grid-column:3;grid-row:3;margin-top:8px}
+ .termin>.btn,.termin form,.t-stav{grid-column:3;grid-row:3;margin-top:8px}
  .termin .btn{padding-inline:18px}
  .dalsi-role{grid-template-columns:1fr;gap:32px}
  .mrizka{grid-template-columns:1fr 1fr}
@@ -253,7 +252,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 }
 @media(max-width:480px){
  .clanky{grid-template-columns:1fr;gap:12px}
- .sloupce{columns:1}.karta{padding:22px 18px}
+ .sloupce{columns:1}
  .dvojice b{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

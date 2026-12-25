@@ -1,8 +1,8 @@
 [
-  {"id": "six", "nazev": "Six", "role": "Jana Seymourová", "misto": "DJKT, Velké divadlo", "mesto": "Plzeň", "url": "https://www.djkt.eu/repertoar/six-2025", "smazano": null},
-  {"id": "six-praha", "nazev": "Six", "role": "Jana Seymourová", "misto": "Divadlo Hybernia", "mesto": "Praha", "url": "https://www.hybernia.eu/en/predstaveni/six/", "smazano": null},
-  {"id": "rebecca", "nazev": "Rebecca", "role": "Já", "misto": "DJKT, Nová scéna", "mesto": "Plzeň", "url": "https://www.djkt.eu/repertoar/rebecca-2025", "smazano": null},
-  {"id": "sestra", "nazev": "Sestra v akci", "role": "Deloris Van Cartier", "misto": "DJKT, Nová scéna", "mesto": "Plzeň", "url": "https://www.djkt.eu/repertoar/sestra-v-akci-2026", "smazano": null},
-  {"id": "west-side-story", "nazev": "West Side Story", "role": "Anita", "misto": "Divadlo města Ústí", "mesto": "Ústí nad Labem", "url": "https://www.dmul.cz/program/leonard-bernstein--arthur-laurents--stephen-sondheim--west-side-story-120.html", "smazano": null},
-  {"id": "my-fair-lady", "nazev": "My Fair Lady", "role": "Eliza Doolittleová", "misto": "DJKT, Nová scéna", "mesto": "Plzeň", "url": "https://www.djkt.eu/repertoar/my-fair-lady-2021", "smazano": null}
+  {"id": "six", "nazev": "Six", "role": "Jana Seymourová", "misto": "DJKT, Velké divadlo", "mesto": "Plzeň", "url": "https://www.djkt.eu/repertoar/six-2025", "smazano": null, "adresa": "Smetanovy sady 16"},
+  {"id": "six-praha", "nazev": "Six", "role": "Jana Seymourová", "misto": "Divadlo Hybernia", "mesto": "Praha", "url": "https://www.hybernia.eu/predstaveni/six/", "smazano": null, "adresa": "Náměstí Republiky 3/4"},
+  {"id": "rebecca", "nazev": "Rebecca", "role": "Já", "misto": "DJKT, Nová scéna", "mesto": "Plzeň", "url": "https://www.djkt.eu/repertoar/rebecca-2025", "smazano": null, "adresa": "Palackého náměstí 2971/30"},
+  {"id": "sestra", "nazev": "Sestra v akci", "role": "Deloris Van Cartier", "misto": "DJKT, Nová scéna", "mesto": "Plzeň", "url": "https://www.djkt.eu/repertoar/sestra-v-akci-2026", "smazano": null, "adresa": "Palackého náměstí 2971/30"},
+  {"id": "west-side-story", "nazev": "West Side Story", "role": "Anita", "misto": "Divadlo města Ústí", "mesto": "Ústí nad Labem", "url": "https://www.dmul.cz/program/leonard-bernstein--arthur-laurents--stephen-sondheim--west-side-story-120.html", "smazano": null, "adresa": "Lidické náměstí 10"},
+  {"id": "my-fair-lady", "nazev": "My Fair Lady", "role": "Eliza Doolittleová", "misto": "DJKT, Nová scéna", "mesto": "Plzeň", "url": "https://www.djkt.eu/repertoar/my-fair-lady-2021", "smazano": null, "adresa": "Palackého náměstí 2971/30"}
 ]
