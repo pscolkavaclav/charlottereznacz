@@ -80,26 +80,42 @@ h1{font:400 clamp(46px,5.600vw,78px)/1.02 var(--sc);letter-spacing:.01em}
 .k5{width:42%;height:42%;right:0;bottom:5%;transform:rotate(-3deg);z-index:3}
 
 /* termíny */
-.terminy{color:#fbe6d4;background:radial-gradient(ellipse 70% 420px at 50% 0,#c9784a59,transparent),radial-gradient(circle at 4% 88%,#c4704433,transparent 340px),radial-gradient(circle at 97% 62%,#c4704433,transparent 320px),linear-gradient(#7d4033,#5e2b25)}
-.terminy h2{text-align:center;color:#ffecd9}
+.terminy{
+ --ter-ruz1:#E66480;--ter-ruz2:#EC7892;
+ --ter-vino:#8A1236;--ter-vino-tm:#7B0F2E;--ter-vino-sv:#B3204C;
+ --ter-hl1:#6E0C29;--ter-hl2:#801030;
+ --ter-karta:#FFF9FA;--ter-text:#3A121E;--ter-text2:#7A4352;
+ --ter-zlato:#F8D568;
+ --ter-radius:16px;--ter-stin:0 6px 18px #5a0a2438;
+ position:relative;overflow:hidden;color:var(--ter-text);background:linear-gradient(160deg,var(--ter-ruz1),var(--ter-ruz2) 50%,var(--ter-ruz1))}
+.terminy::before{content:"";position:absolute;inset:0 0 auto;height:min(100%,1100px);background:url(../assets/img/tah-stetcem.webp) 50% 55%/max(100%,1100px) auto no-repeat;pointer-events:none}
+.terminy .wrap{position:relative}
+.terminy h2{text-align:center;color:#fff;text-shadow:0 2px 10px #5a0a2473}
 .filtr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 30px}
-.filtr button{min-height:44px;padding:8px 20px;border:1px solid #f0c39d80;border-radius:99px;background:none;color:inherit;font:400 16px/1 var(--h);cursor:pointer}
-.filtr button:hover{background:#ffe3c626}
-.filtr button[aria-pressed=true]{background:#fbe6d4;border-color:#fbe6d4;color:#6b2a1f}
-.termin{display:grid;grid-template-columns:136px 1.250fr 1.250fr 1.300fr 124px;gap:18px;align-items:center;background:#fcecdd;color:#3a1d17;border-radius:16px;padding:14px 22px;margin-bottom:10px;line-height:1.35;box-shadow:0 6px 18px #2e100c40}
-.termin b,.t-nazev{font:400 19px/1.25 var(--h)}
-.t-nazev{font-size:21px;color:#86301f}
-.t-datum span,.termin small{display:block;font-size:14px;color:#74493a}
-.termin small.jiste{color:#86301f;font-weight:600}
-.t-datum b{white-space:nowrap}
-.t-stav{font-size:15px;color:#74493a;text-align:center}
-.termin .btn{justify-self:stretch;padding-inline:10px;color:#86301f}
-.termin-hlavni{background:linear-gradient(100deg,#3b1814,#4a201a);color:#fbe6d4;padding-block:20px;margin-bottom:16px}
-.termin-hlavni .t-nazev,.termin-hlavni small.jiste,.termin-hlavni .btn{color:var(--zlato)}
-.termin-hlavni .t-datum span,.termin-hlavni small{color:#e3c3ae}
-.termin-hlavni .btn:hover,.termin .btn:hover{color:var(--noc)}
-.termin-odehrany{background:#ecd2bd;box-shadow:none}
-.terminy .odkaz{border-color:#f0c39d}.terminy .odkaz:hover{color:var(--zlato);border-color:var(--zlato)}
+.filtr button{min-height:44px;padding:8px 20px;border:1px solid #ffffff80;border-radius:99px;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#5c0a22;font:400 16px/1 var(--t);cursor:pointer;transition:background .2s,color .2s}
+.filtr button:hover{background:rgba(255,255,255,.6)}
+.filtr button[aria-pressed=true]{background:var(--ter-vino-tm);border-color:transparent;color:#fff;box-shadow:0 4px 12px #5a0a2440}
+.termin{display:grid;grid-template-columns:146px 1.150fr 1.200fr 1.300fr 134px;gap:16px;align-items:center;background:var(--ter-karta);color:var(--ter-text);border-radius:var(--ter-radius);padding:13px 22px;margin-bottom:10px;line-height:1.35;box-shadow:var(--ter-stin)}
+.termin b,.t-nazev{font:400 19px/1.25 var(--t)}
+.t-nazev{font-size:21px;color:#5c0a22}
+.t-datum span,.termin small{display:block;font-size:14px;color:var(--ter-text2)}
+.termin small.jiste{color:var(--ter-vino);font-weight:600}
+.t-datum b,.t-datum span{white-space:nowrap}
+.t-stav{font-size:15px;color:var(--ter-text2);text-align:center}
+.terminy .btn{background:var(--ter-vino);border-color:transparent;color:#fff;font-family:var(--t);letter-spacing:0;transition:background .2s,transform .2s}
+.terminy .btn::after{content:"→"}
+.terminy .btn:hover{background:var(--ter-hl1);transform:scale(1.04)}
+.terminy .btn[hidden]{display:none}
+.termin .btn{justify-self:stretch;min-height:44px;padding-inline:10px;gap:6px}
+.termin-hlavni{background:linear-gradient(100deg,var(--ter-hl1),var(--ter-hl2));color:#fff;padding-block:20px;margin-bottom:16px}
+.termin-hlavni .t-nazev,.termin-hlavni small.jiste{color:#fff}
+.termin-hlavni .t-datum span,.termin-hlavni small{color:#f6d3dc}
+.termin-hlavni .btn{background:var(--ter-vino-sv);border-color:#ffffff59}
+.termin-hlavni .btn:hover{background:var(--ter-vino)}
+.termin-hlavni .t-datum .t-stitek{display:inline-block;margin-left:7px;padding:2px 7px;border-radius:99px;background:var(--ter-zlato);color:var(--ter-text);font-size:11px;font-weight:600;line-height:1.4;vertical-align:1px}
+.termin-odehrany{background:#f9dde3;box-shadow:none}
+.terminy .btn-vsechny{min-width:240px;box-shadow:var(--ter-stin)}
+.terminy .btn-vsechny[aria-expanded=true]::after{content:"↑"}
 .filtr:empty{margin:0 0 30px}
 .pozn{text-align:center;font-size:15px;max-width:64ch;margin:22px auto 0}
 
@@ -209,7 +225,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
  .dvojice{grid-column:1/-1;grid-template:auto/1fr 1fr}.dvojice .plakat{grid-column:auto;aspect-ratio:300/220}
  .hudba{grid-template-columns:1fr 1fr}.videa{grid-column:1/-1;padding:56px 24px}
  .clanky{grid-template-columns:1fr 1fr}
- .termin{grid-template-columns:118px 1fr 116px;gap:4px 16px}
+ .termin{grid-template-columns:146px 1fr 134px;gap:4px 16px}
  .t-datum{grid-row:span 3}.t-nazev,.t-role,.t-misto{grid-column:2}
  .termin .btn,.t-stav{grid-column:3;grid-row:1/span 3}
  .termin small,.t-role small,.t-misto small{display:inline;margin-left:8px}
@@ -227,10 +243,12 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
  .pecet{top:calc(min(112vw,560px) - 290px);bottom:auto;right:14px;width:122px;height:122px;font-size:12px}.pecet b{font-size:21px}
  .hudba{grid-template-columns:1fr}.hudba-foto{min-height:380px}.hudba-foto img{-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent)}
  .hudba-text{padding:20px 18px 56px}.videa{padding-inline:18px}
- .termin{grid-template-columns:1fr auto;padding:14px 16px;gap:2px 12px}
+ .termin{grid-template-columns:1fr;padding:16px;gap:3px}
  .t-datum,.t-nazev,.t-role,.t-misto{grid-column:1;grid-row:auto}
  .t-datum b,.t-datum span{display:inline;margin-right:8px;font-size:16px}
- .termin .btn,.t-stav{grid-column:2;grid-row:1/span 4;align-self:center}
+ .termin .btn,.t-stav{grid-column:1;grid-row:auto}
+ .termin .btn{min-height:48px;margin-top:10px}.t-stav{text-align:left}
+ .termin-hlavni .t-datum .t-stitek{margin:0 0 0 8px;font-size:12px}
  .dalsi-role{grid-template-columns:1fr;gap:32px}
  .mrizka{grid-template-columns:1fr 1fr}
  .mrizka>img,.mrizka>.vetsi{margin-top:0;aspect-ratio:3/4}
