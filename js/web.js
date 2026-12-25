@@ -91,13 +91,13 @@
   var probehl = function (t) { return datum(t) < ted; };
   var viditelne = [];
 
-  function radek(t, hlavni, stitek) {
+  function radek(t, hlavni) {
     var d = datum(t), li = el('li', 'termin' + (hlavni ? ' termin-hlavni' : '') + (probehl(t) ? ' termin-odehrany' : ''));
     var cas = el('time', 't-datum'); cas.dateTime = t.den + 'T' + t.cas;
     cas.append(el('b', '', d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear()), el('span', '', dny[d.getDay()] + ' ' + t.cas.replace(/^0/, '')));
-    if (stitek) cas.lastChild.append(el('span', 't-stitek', '★ ' + stitek));
+    if (hlavni) li.append(el('span', 't-stitek', '★ Nejbližší představení'));
     var nazev = el('strong', 't-nazev', t.nazev);
-    var role = el('span', 't-role', t.role);
+    var role = el('span', 't-role', t.role + ' ');
     role.append(el('small', t.jiste ? 'jiste' : '', t.jiste ? 'hraje Charlotte' : 'alternace'));
     var misto = el('span', 't-misto', t.misto); misto.append(el('small', '', t.mesto));
     var akce;
@@ -116,7 +116,7 @@
     var zbytek = v.filter(function (t) { return t !== hlavni; });
     list.textContent = '';
     /* zvýrazněný je první termín, kde Charlotte jistě hraje; nemusí být nejbližší ze všech */
-    if (hlavni) list.append(radek(hlavni, true, hlavni === v[0] ? 'Nejbližší' : 'Tip'));
+    if (hlavni) list.append(radek(hlavni, true));
     (vse ? zbytek : zbytek.slice(0, LIMIT)).forEach(function (t) { list.append(radek(t)); });
     vic.hidden = zbytek.length <= LIMIT;
     vic.textContent = vse ? 'Zobrazit méně' : 'Všechny termíny (' + v.length + ')';
