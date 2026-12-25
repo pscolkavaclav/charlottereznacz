@@ -14,14 +14,17 @@
 
   /* termíny */
   var LIMIT = 7, dny = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
-  var list = $('#terminy-list'), vic = $('#terminy-vic'), info = $('#terminy-info');
+  var list = $('#terminy-list'), vic = $('#terminy-vic'), info = $('#terminy-info'), vyber = $('#terminy-mesta');
   var filtr = '', vse = false;
   var datum = function (t) { return new Date(t.den + 'T' + t.cas + ':00'); };
-  var budouci = window.TERMINY.filter(function (t) { return datum(t) > new Date(); })
-    .sort(function (a, b) { return datum(a) - datum(b); });
+  /* proběhlé termíny zůstávají týden na konci seznamu, starší se nezobrazí vůbec */
+  var TYDEN = 7 * 24 * 60 * 60 * 1000, ted = new Date();
+  var probehl = function (t) { return datum(t) < ted; };
+  var viditelne = window.TERMINY.filter(function (t) { return ted - datum(t) <= TYDEN; })
+    .sort(function (a, b) { return probehl(a) - probehl(b) || datum(a) - datum(b); });
 
   function radek(t, hlavni) {
-    var d = datum(t), li = el('li', 'termin' + (hlavni ? ' termin-hlavni' : ''));
+    var d = datum(t), li = el('li', 'termin' + (hlavni ? ' termin-hlavni' : '') + (probehl(t) ? ' termin-odehrany' : ''));
     var cas = el('time', 't-datum'); cas.dateTime = t.den + 'T' + t.cas;
     cas.append(el('b', '', d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear()), el('span', '', dny[d.getDay()] + ' ' + t.cas.replace(/^0/, '')));
     var nazev = el('strong', 't-nazev', t.nazev);
@@ -29,7 +32,8 @@
     role.append(el('small', t.jiste ? 'jiste' : '', t.jiste ? 'hraje Charlotte' : 'alternace'));
     var misto = el('span', 't-misto', t.misto); misto.append(el('small', '', t.mesto));
     var akce;
-    if (t.stav) akce = el('span', 't-stav', t.stav);
+    if (probehl(t)) akce = el('span', 't-stav', 'Odehráno');
+    else if (t.stav) akce = el('span', 't-stav', t.stav);
     else {
       akce = el('a', 'btn btn-s', 'Vstupenky'); akce.href = t.url; akce.target = '_blank'; akce.rel = 'noopener';
       akce.setAttribute('aria-label', 'Vstupenky: ' + t.nazev + ' ' + d.getDate() + '. ' + (d.getMonth() + 1) + '. v ' + t.cas);
@@ -38,8 +42,8 @@
     return li;
   }
   function vykresli() {
-    var v = budouci.filter(function (t) { return !filtr || t.mesto === filtr; });
-    var hlavni = v.filter(function (t) { return t.jiste; })[0];
+    var v = viditelne.filter(function (t) { return !filtr || t.mesto === filtr; });
+    var hlavni = v.filter(function (t) { return t.jiste && !probehl(t); })[0];
     var zbytek = v.filter(function (t) { return t !== hlavni; });
     list.textContent = '';
     if (hlavni) list.append(radek(hlavni, true));
@@ -49,12 +53,18 @@
     vic.setAttribute('aria-expanded', String(vse));
     info.textContent = v.length ? '' : 'Momentálně tu není vypsaný žádný termín.';
   }
-  document.querySelectorAll('[data-mesto]').forEach(function (b) {
+  /* výběr města: jen místa, která mají viditelný termín */
+  var mesta = [];
+  viditelne.forEach(function (t) { if (mesta.indexOf(t.mesto) < 0) mesta.push(t.mesto); });
+  if (mesta.length > 1) [''].concat(mesta).forEach(function (m) {
+    var b = el('button', '', m || 'Všechna města');
+    b.type = 'button'; b.setAttribute('aria-pressed', String(!m));
     b.addEventListener('click', function () {
-      filtr = b.dataset.mesto; vse = false;
-      document.querySelectorAll('[data-mesto]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      filtr = m; vse = false;
+      vyber.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       vykresli();
     });
+    vyber.append(b);
   });
   vic.addEventListener('click', function () { vse = !vse; vykresli(); });
   vykresli();

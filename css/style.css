@@ -98,6 +98,8 @@ h1{font:400 clamp(46px,5.600vw,78px)/1.02 var(--sc);letter-spacing:.01em}
 .termin-hlavni .t-nazev,.termin-hlavni small.jiste,.termin-hlavni .btn{color:var(--zlato)}
 .termin-hlavni .t-datum span,.termin-hlavni small{color:#dcc3c1}
 .termin-hlavni .btn:hover,.termin .btn:hover{color:var(--noc)}
+.termin-odehrany{opacity:.72}
+.filtr:empty{margin:0 0 30px}
 .pozn{text-align:center;font-size:15px;max-width:64ch;margin:22px auto 0}
 
 /* role */
