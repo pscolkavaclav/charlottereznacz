@@ -1,4 +1,4 @@
-:root{--noc:#150d14;--svestka:#2a1a26;--pudr:#f8e8e4;--ruz:#ecc6c3;--ruz2:#dfa9a9;--mauve:#8a5a60;--vino:#6d1b25;--zlato:#efc6bb;--med:#b98068;--text:#2a171b;
+:root{--noc:#150d14;--svestka:#2a1a26;--pudr:#f8e8e4;--ruz:#ecc6c3;--ruz2:#dfa9a9;--mauve:#8a5a60;--vino:#6d1b25;--zlato:#f4afc6;--med:#b98068;--text:#2a171b;
 --sc:"Marcellus SC",Georgia,serif;--h:Marcellus,Georgia,serif;--t:Lora,Georgia,serif;--p:"Ms Madi",cursive}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -39,7 +39,7 @@ h3{font:400 21px/1.3 var(--h)}
 
 /* úvod */
 .top{position:relative;color:#fff;overflow:hidden;background:
- radial-gradient(circle at 58% 12%,#f1c7bd55 0 26px,transparent 60px),radial-gradient(circle at 47% 70%,#d08f9038 0 40px,transparent 110px),radial-gradient(circle at 90% 88%,#a77a9a55 0,transparent 260px),radial-gradient(circle at 8% 96%,#b5808c44 0,transparent 300px),radial-gradient(ellipse at 66% 50%,#4a3040 0,transparent 55%),var(--noc)}
+ radial-gradient(circle at 58% 12%,#f1b3c855 0 26px,transparent 60px),radial-gradient(circle at 47% 70%,#d08f9038 0 40px,transparent 110px),radial-gradient(circle at 90% 88%,#a77a9a55 0,transparent 260px),radial-gradient(circle at 8% 96%,#b5808c44 0,transparent 300px),radial-gradient(ellipse at 66% 50%,#4a3040 0,transparent 55%),var(--noc)}
 .bar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:28px;padding-block:24px;width:min(1320px,100% - 48px)}
 .logo{font:400 26px/1.05 var(--sc);text-align:center;text-decoration:none;color:#fff}
 #nav{display:flex;align-items:center;font:400 16px/1.2 var(--h);letter-spacing:.03em}
@@ -80,25 +80,26 @@ h1{font:400 clamp(46px,5.600vw,78px)/1.02 var(--sc);letter-spacing:.01em}
 .k5{width:42%;height:42%;right:0;bottom:5%;transform:rotate(-3deg);z-index:3}
 
 /* termíny */
-.terminy{background:linear-gradient(120deg,var(--ruz2),var(--ruz) 60%,#f2d5d0)}
-.terminy h2{text-align:center}
+.terminy{color:#fbe6d4;background:radial-gradient(ellipse 70% 420px at 50% 0,#c9784a59,transparent),radial-gradient(circle at 4% 88%,#c4704433,transparent 340px),radial-gradient(circle at 97% 62%,#c4704433,transparent 320px),linear-gradient(#7d4033,#5e2b25)}
+.terminy h2{text-align:center;color:#ffecd9}
 .filtr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 30px}
-.filtr button{min-height:44px;padding:8px 20px;border:1px solid #6d1b2566;border-radius:99px;background:none;color:var(--text);font:400 16px/1 var(--h);cursor:pointer}
-.filtr button:hover{background:#fff6}
-.filtr button[aria-pressed=true]{background:var(--vino);border-color:var(--vino);color:#fff}
-.termin{display:grid;grid-template-columns:136px 1.250fr 1.250fr 1.300fr 124px;gap:18px;align-items:center;background:#fdf5f2;border-radius:10px;padding:12px 20px;margin-bottom:8px;line-height:1.35}
+.filtr button{min-height:44px;padding:8px 20px;border:1px solid #f0c39d80;border-radius:99px;background:none;color:inherit;font:400 16px/1 var(--h);cursor:pointer}
+.filtr button:hover{background:#ffe3c626}
+.filtr button[aria-pressed=true]{background:#fbe6d4;border-color:#fbe6d4;color:#6b2a1f}
+.termin{display:grid;grid-template-columns:136px 1.250fr 1.250fr 1.300fr 124px;gap:18px;align-items:center;background:#fcecdd;color:#3a1d17;border-radius:16px;padding:14px 22px;margin-bottom:10px;line-height:1.35;box-shadow:0 6px 18px #2e100c40}
 .termin b,.t-nazev{font:400 19px/1.25 var(--h)}
-.t-nazev{font-size:21px;color:var(--vino)}
-.t-datum span,.termin small{display:block;font-size:14px;color:#6b4a4e}
-.termin small.jiste{color:var(--vino);font-weight:600}
+.t-nazev{font-size:21px;color:#86301f}
+.t-datum span,.termin small{display:block;font-size:14px;color:#74493a}
+.termin small.jiste{color:#86301f;font-weight:600}
 .t-datum b{white-space:nowrap}
-.t-stav{font-size:15px;color:#6b4a4e;text-align:center}
-.termin .btn{justify-self:stretch;padding-inline:10px;color:var(--vino)}
-.termin-hlavni{background:var(--svestka);color:var(--pudr);padding-block:20px;margin-bottom:16px}
+.t-stav{font-size:15px;color:#74493a;text-align:center}
+.termin .btn{justify-self:stretch;padding-inline:10px;color:#86301f}
+.termin-hlavni{background:linear-gradient(100deg,#3b1814,#4a201a);color:#fbe6d4;padding-block:20px;margin-bottom:16px}
 .termin-hlavni .t-nazev,.termin-hlavni small.jiste,.termin-hlavni .btn{color:var(--zlato)}
-.termin-hlavni .t-datum span,.termin-hlavni small{color:#dcc3c1}
+.termin-hlavni .t-datum span,.termin-hlavni small{color:#e3c3ae}
 .termin-hlavni .btn:hover,.termin .btn:hover{color:var(--noc)}
-.termin-odehrany{opacity:.72}
+.termin-odehrany{background:#ecd2bd;box-shadow:none}
+.terminy .odkaz{border-color:#f0c39d}.terminy .odkaz:hover{color:var(--zlato);border-color:var(--zlato)}
 .filtr:empty{margin:0 0 30px}
 .pozn{text-align:center;font-size:15px;max-width:64ch;margin:22px auto 0}
 

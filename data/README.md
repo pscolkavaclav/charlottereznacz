@@ -20,6 +20,7 @@ Repozitář je veřejný, takže smazané záznamy (i `poznamka`) si tu může k
 
 ## Pravidla
 
+- Draculu a Jesus Christ Superstar do termínů nepřidávejte, ani když jsou v programu divadla. Jen na výslovný pokyn. V rolích a článcích zůstávají.
 - Termíny a články se řadí samy podle data, ostatní tabulky v pořadí řádků. První plakát je zvýrazněný.
 - Odehraný termín zůstane týden na konci seznamu, pak zmizí sám. Mazat ho není třeba.
 - `stav`: `"Vyprodáno"` nebo `"Zadáno"` se ukáže místo tlačítka na vstupenky.
