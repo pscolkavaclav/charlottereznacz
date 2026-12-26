@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+# Při samotném úklidu vzdálené větve se obsah webu nemění.
+testovat=0
+while read -r vstup verze cil puvodni; do
+  [ "$vstup" = "(delete)" ] && continue
+  if [ "$verze" != "$(git rev-parse HEAD)" ]; then
+    echo "Odesílej z pracovní složky kontrolované verze." >&2
+    exit 1
+  fi
+  testovat=1
+done
+[ "$testovat" = 1 ] || exit 0
+git diff --quiet HEAD -- || { echo "Před odesláním nejprve ulož změny." >&2; exit 1; }
+node _tools/test.mjs
